@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: client-swiggy
+  # namespace: default   # (optional) set explicitly if needed
+spec:
+  podSelector:
+    matchLabels:
+      app: swiggy          # <-- policy applies to pods with app=swiggy
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: client  # <-- allow traffic FROM pods with app=client
+      ports:
+        - protocol: TCP
+          port: 80         # <-- explicitly allow port 80 (recommended)
